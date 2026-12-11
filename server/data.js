@@ -5,7 +5,7 @@ const path = require('path')
 const cache = require('./cache')
 
 const schedulesRepositoryURL = 'https://raw.githubusercontent.com/amah853/schedules/master'
-const editorScheduleProxyURL = 'https://iosbell-api.ahmadmahrous853.workers.dev/config/schedule-source'
+const editorScheduleProxyURL = process.env.BELL_EDITOR_SCHEDULE_PROXY_URL || 'https://iosbell-api.ahmadmahrous853.workers.dev/config/schedule-source'
 
 /**
  * Make sure people aren't trying anything funny

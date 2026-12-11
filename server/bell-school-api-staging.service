@@ -1,0 +1,27 @@
+[Unit]
+Description=Bell school API (loopback staging)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=username
+WorkingDirectory=/home/username/bell-school-api-staging
+Environment=NODE_ENV=production
+Environment=PORT=18791
+Environment=NODE_PATH=/home/username/bell-school-api-deps/node_modules
+Environment=BELL_EDITOR_SCHEDULE_PROXY_URL=http://127.0.0.1:18792/config/schedule-source
+ExecStart=/usr/local/bin/node /home/username/bell-school-api-staging/server/pi-api.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+Nice=10
+CPUWeight=20
+CPUQuota=100%
+MemoryHigh=384M
+MemoryMax=512M
+IOWeight=20
+
+[Install]
+WantedBy=multi-user.target
