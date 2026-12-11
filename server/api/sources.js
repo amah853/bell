@@ -2,6 +2,7 @@ const express = require('express')
 const router = express.Router()
 const data = require('../data')
 const deployedSchoolIDs = require('../school-ids.json')
+const createSourceDirectoryCache = require('../source-directory-cache')
 
 /**
  * Get the names of the supported schools
@@ -11,21 +12,12 @@ const dataDirectories = async () => {
   return deployedSchoolIDs
 }
 
+const getSources = createSourceDirectoryCache({ loadIDs: dataDirectories, loadMeta: id => data.getMeta(id) })
+
 router.get('/', async (req, res) => {
   res.set('Cache-Control', 'no-store')
   try {
-    const directories = await dataDirectories()
-    const sources = await Promise.all(directories.map(async directory => {
-      if (directory.startsWith('_')) return null
-      try {
-        const source = await data.getMeta(directory)
-        source.id = directory
-        return source
-      } catch (e) {
-        return null
-      }
-    }))
-    res.json(sources.filter(x => x))
+    res.json(await getSources())
   } catch (e) {
     res.status(503).json({ error: 'School directory is temporarily unavailable' })
   }
